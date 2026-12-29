@@ -1,0 +1,67 @@
+{
+  "pos": {
+    "technology": "PostgreSQL (emulated as CSV export in Phase 1)",
+    "file": "pos/sales_lines.csv",
+    "grain": "receipt_id + line_no",
+    "primary_key": [
+      "receipt_id",
+      "line_no"
+    ],
+    "canonical_hints": {
+      "cust_ref": "customer",
+      "sku": "product",
+      "sale_ts": "transaction_time"
+    }
+  },
+  "ecommerce": {
+    "technology": "REST API (emulated as JSONL export in Phase 1)",
+    "file": "ecommerce/orders.jsonl",
+    "grain": "order_id + item_no",
+    "primary_key": [
+      "order_id",
+      "item_no"
+    ],
+    "canonical_hints": {
+      "buyer_id": "customer",
+      "product_code": "product",
+      "placed_at": "transaction_time"
+    }
+  },
+  "crm": {
+    "technology": "SQL Server (emulated as CSV export in Phase 1)",
+    "file": "crm/customers.csv",
+    "grain": "customer_id",
+    "primary_key": [
+      "customer_id"
+    ],
+    "canonical_hints": {
+      "customer_id": "customer",
+      "email": "email"
+    }
+  },
+  "inventory": {
+    "technology": "Excel workbook",
+    "file": "inventory/stock_snapshots.xlsx",
+    "grain": "snapshot_date + location_id + item_code",
+    "primary_key": [
+      "snapshot_date",
+      "location_id",
+      "item_code"
+    ],
+    "canonical_hints": {
+      "item_code": "product"
+    }
+  },
+  "marketing": {
+    "technology": "REST API (emulated as JSONL export in Phase 1)",
+    "file": "marketing/campaign_daily.jsonl",
+    "grain": "campaign_id + activity_date",
+    "primary_key": [
+      "campaign_id",
+      "activity_date"
+    ],
+    "canonical_hints": {
+      "spend_php": "marketing_cost"
+    }
+  }
+}
